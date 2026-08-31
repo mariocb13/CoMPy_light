@@ -1,0 +1,233 @@
+{ 
+  "extractors": {
+    "EchoNumber": [
+      "(?P<echo>0|[1-3]?[0-9])"
+    ]
+  },
+  "search_method": "fnmatch",
+  "descriptions": [
+    {
+      "datatype": "anat",
+      "suffix": "T1w",
+      "criteria": {
+        "SeriesDescription": "*t1_mprage*"
+      },
+      "sidecar_changes": {
+        "ProtocolName": "T1_MPRAGE"
+      }
+    },
+    {
+      "datatype": "anat",
+      "suffix": "T2w",
+      "criteria": {
+        "SeriesDescription": "*t2*"
+      },
+      "sidecar_changes": {
+        "ProtocolName": "T2"
+      }
+    },
+    {
+      "datatype": "anat",
+      "suffix": "MESE",
+      "custom_entities": [
+        "echo"
+      ],
+      "criteria": {
+        "SeriesDescription": "*GRASE*"
+      }
+    },
+    {
+      "datatype": "fmap",
+      "suffix": "TB1EPI",
+      "criteria": {
+        "SeriesDescription": "*B1mapping_v2d*",
+        "ImageType": ["ORIGINAL", "PRIMARY", "M", "ND", "MAGNITUDE"]
+      },
+      "custom_entities": ["echo"]
+    },
+    {
+      "datatype": "fmap",
+      "suffix": "magnitude1",
+      "criteria": {
+        "SeriesDescription": "*gre_field_mapping*",
+        "ImageType": ["ORIGINAL", "PRIMARY", "M", "ND", "MAGNITUDE"],
+        "EchoNumber" : "1"
+      },
+      "sidecar_changes": {
+        "B0FieldIdentifier": "Mag1"
+      }
+    },
+    {
+      "datatype": "fmap",
+      "suffix": "magnitude2",
+      "criteria": {
+        "SeriesDescription": "*gre_field_mapping*",
+        "ImageType": ["ORIGINAL", "PRIMARY", "M", "ND", "MAGNITUDE"],
+        "EchoNumber" : "2",
+        "sidecar_changes": {
+          "B0FieldIdentifier": "Mag2"
+        }
+      }
+    },
+    {
+      "datatype": "fmap",
+      "suffix": "phasediff",
+      "criteria": {
+        "SeriesDescription": "*gre_field_mapping*",
+        "ImageType": ["ORIGINAL", "PRIMARY", "P", "ND", "PHASE"]
+      },
+      "sidecar_changes": {
+        "B0FieldIdentifier": "Phase"
+      }
+    },
+    {
+      "datatype": "anat",
+      "suffix": "MPM",
+      "criteria": {
+        "SeriesDescription": "*pd_al_mtflash3d*",
+        "ImageType": ["ORIGINAL", "PRIMARY", "M", "ND", "MAGNITUDE"]
+      },
+      "custom_entities": ["echo", "acq-PDw", "flip-1", "mt-off"]
+    },
+    {
+      "datatype": "anat",
+      "suffix": "MPM",
+      "criteria": {
+        "SeriesDescription": "*mt_al_mtflash3d*",
+        "ImageType": ["ORIGINAL", "PRIMARY", "M", "ND", "MAGNITUDE"]
+      },
+      "custom_entities": ["echo", "acq-MTw", "flip-1", "mt-on"]
+    },
+    {
+      "datatype": "anat",
+      "suffix": "MPM",
+      "criteria": {
+        "SeriesDescription": "*t1_al_mtflash3d*",
+        "ImageType": ["ORIGINAL", "PRIMARY", "M", "ND", "MAGNITUDE"]
+      },
+      "custom_entities": ["echo", "acq-T1w", "flip-2", "mt-off"]
+    },
+    {
+      "datatype": "fmap",
+      "suffix": "RB1COR",
+      "criteria": {
+        "SeriesNumber": 9,
+        "ImageType": ["ORIGINAL", "PRIMARY", "M", "ND", "NORM", "MAGNITUDE"]
+      },
+      "custom_entities": ["acq-headPDw"],
+      "sidecar_changes": {
+        "IntendedFor": [
+          "anat/sub-X_acq-PDw_echo-1_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-2_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-3_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-4_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-5_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-6_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-7_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-8_flip-1_mt-off_MPM.nii"
+        ]
+      }
+    },
+    {
+      "datatype": "fmap",
+      "suffix": "RB1COR",
+      "criteria": {
+        "SeriesNumber": 10,
+        "ImageType": ["ORIGINAL", "PRIMARY", "M", "ND", "NORM", "MAGNITUDE"]
+      },
+      "custom_entities": ["acq-bodyPDw"],
+      "sidecar_changes": {
+        "IntendedFor": [
+          "anat/sub-X_acq-PDw_echo-1_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-2_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-3_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-4_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-5_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-6_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-7_flip-1_mt-off_MPM.nii",
+          "anat/sub-X_acq-PDw_echo-8_flip-1_mt-off_MPM.nii"
+        ]
+      }
+    },
+    {
+      "datatype": "fmap",
+      "suffix": "RB1COR",
+      "criteria": {
+        "SeriesNumber": 15,
+        "ImageType": ["ORIGINAL", "PRIMARY", "M", "ND", "NORM", "MAGNITUDE"]
+      },
+      "custom_entities": ["acq-headT1w"],
+      "sidecar_changes": {
+        "IntendedFor":  [
+          "anat/sub-X_acq-T1w_echo-1_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-2_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-3_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-4_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-5_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-6_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-7_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-8_flip-2_mt-off_MPM.nii"
+        ]
+      }
+    },
+    {
+      "datatype": "fmap",
+      "suffix": "RB1COR",
+      "criteria": {
+        "SeriesNumber": 16,
+        "ImageType": ["ORIGINAL", "PRIMARY", "M", "ND", "NORM", "MAGNITUDE"]
+      },
+      "custom_entities": ["acq-bodyT1w"],
+      "sidecar_changes": {
+        "IntendedFor":  [
+          "anat/sub-X_acq-T1w_echo-1_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-2_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-3_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-4_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-5_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-6_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-7_flip-2_mt-off_MPM.nii",
+          "anat/sub-X_acq-T1w_echo-8_flip-2_mt-off_MPM.nii"
+        ]
+      }
+    },
+    {
+      "datatype": "fmap",
+      "suffix": "RB1COR",
+      "criteria": {
+        "SeriesNumber": 19,
+        "ImageType": ["ORIGINAL", "PRIMARY", "M", "ND", "NORM", "MAGNITUDE"]
+      },
+      "custom_entities": ["acq-headMTw"],
+      "sidecar_changes": {
+        "IntendedFor": [
+            "anat/sub-*_acq-MTw_echo-1_flip-1_mt-on_MPM.nii",
+            "anat/sub-*_acq-MTw_echo-2_flip-1_mt-on_MPM.nii",
+            "anat/sub-*_acq-MTw_echo-3_flip-1_mt-on_MPM.nii",
+            "anat/sub-*_acq-MTw_echo-4_flip-1_mt-on_MPM.nii",
+            "anat/sub-*_acq-MTw_echo-5_flip-1_mt-on_MPM.nii",
+            "anat/sub-*_acq-MTw_echo-6_flip-1_mt-on_MPM.nii"
+          ]
+      }
+    },
+    {
+      "datatype": "fmap",
+      "suffix": "RB1COR",
+      "criteria": {
+        "SeriesNumber": 20,
+        "ImageType": ["ORIGINAL", "PRIMARY", "M", "ND", "NORM", "MAGNITUDE"]
+      },
+      "custom_entities": ["acq-bodyMTw"],
+      "sidecar_changes": {
+        "IntendedFor": [
+            "anat/sub-*_acq-MTw_echo-1_flip-1_mt-on_MPM.nii",
+            "anat/sub-*_acq-MTw_echo-2_flip-1_mt-on_MPM.nii",
+            "anat/sub-*_acq-MTw_echo-3_flip-1_mt-on_MPM.nii",
+            "anat/sub-*_acq-MTw_echo-4_flip-1_mt-on_MPM.nii",
+            "anat/sub-*_acq-MTw_echo-5_flip-1_mt-on_MPM.nii",
+            "anat/sub-*_acq-MTw_echo-6_flip-1_mt-on_MPM.nii"
+          ]
+      }
+    }
+  ]
+}

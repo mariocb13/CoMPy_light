@@ -1,0 +1,110 @@
+{
+    "common": {
+        "Manufacturer": "VisuManufacturer",
+        "ManufacturersModelName": "VisuStation",
+        "AcqTime": "VisuAcqDate",
+        "DeviceSerialNumber": "VisuSystemOrderNumber",
+        "StationName": "VisuStation",
+        "SoftwareVersion": "VisuAcqSoftwareVersion",
+        "MagneticFieldStrength": {
+            "Freq": "VisuAcqImagingFrequency",
+            "Equation": "Freq / 42.576"
+        },
+        "ReceiveCoilName": "VisuCoilReceiveName",
+        "ReceiveCoilActiveElements": "VisuCoilReceiveType",
+        "GradientSetType": "ACQ_status",
+        "MRTransmitCoilSequence": {
+            "Name": "VisuCoilTransmitName",
+            "Manufacture": "VisuCoilTransmitManufacturer",
+            "Type": "VisuCoilTransmitType"
+        },
+        "CoilConfigName": "ACQ_coil_config_file",
+        "MatrixCoilMode": "ACQ_experiment_mode",
+        "PulseSequenceType": "PULPROG",
+        "ScanningSequence": "VisuAcqSequenceName",
+        "SequenceVariant": "VisuAcqEchoSequenceType",
+        "ScanOptions": {
+            "RG": "VisuRespSynchUsed",
+            "CG": "VisuCardiacSynchUsed",
+            "PFF": {
+                "key": "VisuAcqPartialFourier",
+                "idx": 0
+            },
+            "PFP": {
+                "key": "VisuAcqPartialFourier",
+                "idx": 1
+            },
+            "FC": "VisuAcqFlowCompensation",
+            "SP": "PVM_FovSatOnOff",
+            "FP": "VisuAcqSpectralSuppression"
+        },
+        "SequenceName": [
+            "VisuAcquisitionProtocol",
+            "ACQ_protocol_name"
+        ],
+        "PulseSequenceDetails": "ACQ_scan_name",
+        "NonlinearGradientCorrection": "VisuAcqKSpaceTraversal",
+        "NumberShots": "VisuAcqKSpaceTrajectoryCnt",
+        "ParallelReductionFactorInPlane": "ACQ_phase_factor",
+        "PartialFourier": "VisuAcqPartialFourier",
+        "PartialFourierDirection": null,
+        "PhaseEncodingDirection": [
+            {
+                "key": "VisuAcqGradEncoding",
+                "where": "phase_enc"
+            },
+            "VisuAcqImagePhaseEncDir"
+        ],
+        "EffectiveEchoSpacing": {
+            "BWhzPixel": "VisuAcqPixelBandwidth",
+            "MatSizePE": {
+                "key": "PVM_EncMatrix",
+                "idx": [
+                    {
+                        "key": "VisuAcqGradEncoding",
+                        "where": "phase_enc"
+                    },
+                    1
+                ]
+            },
+            "ACCfactor": "ACQ_phase_factor",
+            "Equation": "(1 / (MatSizePE * BWhzPixel)) / ACCfactor"
+        },
+        "TotalReadoutTime": {
+            "ETL": "VisuAcqEchoTrainLength",
+            "BWhzPixel": "VisuAcqPixelBandwidth",
+            "ACCfactor": "ACQ_phase_factor",
+            "Equation": "(1 / BWhzPixel) / ACCfactor"
+        },
+        "EchoTime": {
+            "TE": "VisuAcqEchoTime",
+            "Equation": "np.array(TE)/1000"
+        },
+        "RepetitionTime": {
+            "TR": "VisuAcqRepetitionTime",
+            "Equation": "TR/1000"
+        },
+        "InversionTime": "VisuAcqInversionTime",
+        "SliceEncodingDirection": [
+            {
+                "key": "VisuAcqGradEncoding",
+                "where": "slice_enc"
+            },
+            {
+                "EncSeq": "VisuAcqGradEncoding",
+                "Equation": "len(EncSeq)"
+            }
+        ],
+        "GradientDuration": "PVM_DwGradDur",
+        "GradientSeparation": "PVM_DwGradSep",
+        "GradientStrength": "PVM_DwGradStr",
+        "DwellTime": {
+            "BWhzPixel": "VisuAcqPixelBandwidth",
+            "Equation": "1/BWhzPixel"
+        },
+        "FlipAngle": "VisuAcqFlipAngle",
+        "AFIFirstRepetitionTimeMS": "AFI_FirstRepTime",
+        "AFISecondRepetitionTimeMS": "AFI_SecondRepTime",
+        "InstitutionName": "VisuInstitution"
+    }
+}

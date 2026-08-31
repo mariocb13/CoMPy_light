@@ -1,0 +1,62 @@
+
+//ImageTypes
+(FixedInternalImagePixelType "float")
+(MovingInternalImagePixelType "float")
+(UseDirectionCosines "true")
+
+//Components
+(Registration "MultiResolutionRegistration")
+(Interpolator "BSplineInterpolator")
+(Metric "AdvancedNormalizedCorrelation")
+(Optimizer "AdaptiveStochasticGradientDescent")
+(ResampleInterpolator "FinalBSplineInterpolator")
+(Resampler "DefaultResampler")
+(Transform "AffineTransform")
+
+// ********** Pyramid
+
+// Total number of resolutions
+(NumberOfResolutions 1)
+(ImagePyramidSchedule 4 4 4)
+(MovingImagePyramidSchedule 1 1 1)
+
+// ********** Transform
+
+(AutomaticTransformInitialization "true")
+(AutomaticTransformInitializationMethod "Origin")
+(AutomaticScalesEstimation "true")
+(HowToCombineTransforms "Compose")
+
+// ********** Optimizer
+
+// Maximum number of iterations in each resolution level:
+(MaximumNumberOfIterations 256)
+(AutomaticParameterEstimation "true")
+(UseAdaptiveStepSizes "true")
+(NumberOfSamplesForExactGradient 4096)
+
+// ********** Several
+
+(WriteResultImage "true")
+(ResultImageFormat "nii")
+(WriteTransformParametersEachIteration "false")
+(WriteTransformParametersEachResolution "false")
+(ShowExactMetricValue "false")
+(ErodeMask "true")
+
+// ********** ImageSampler
+
+// Number of spatial samples used to compute the
+// mutual information in each resolution level:
+(ImageSampler "RandomCoordinate")
+(NumberOfSpatialSamples 2048)
+(NewSamplesEveryIteration "true")
+
+// ********** Interpolator and Resampler
+
+//Order of B-Spline interpolation used in each resolution level:
+(BSplineInterpolationOrder 1)
+//Order of B-Spline interpolation used for applying the final deformation:
+(FinalBSplineInterpolationOrder 3)
+//Default pixel value for pixels that come from outside the picture:
+(DefaultPixelValue 0)
